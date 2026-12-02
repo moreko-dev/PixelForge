@@ -83,7 +83,12 @@ export function getToolController(
       state: workspaceConfig.textInputState,
       setState: workspaceConfig.setTextInputState,
     }),
-    crop: new CropTool(canvas, setState),
+    crop: new CropTool(
+      canvas,
+      setState,
+      workspaceConfig.cropState,
+      workspaceConfig.setCropState,
+    ),
     resize: new ResizeTool(canvas, setState),
     eyedropper: new EyedropperTool(canvas, setState),
     gradient: new GradientTool(canvas, setState),
@@ -124,6 +129,17 @@ export function getPointerCoordinateRelatedTo(
   };
 }
 
+export function getChildCoordRelatedToParent(
+  child: HTMLElement,
+  parent: HTMLElement,
+): CoordinateType {
+  const childRect = child.getBoundingClientRect();
+  const parentRect = parent.getBoundingClientRect();
+  return {
+    x: childRect.x - parentRect.x,
+    y: childRect.y - parentRect.y,
+  };
+}
 export function calculateRadius(
   sx: number,
   sy: number,

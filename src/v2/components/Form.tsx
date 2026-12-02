@@ -1,4 +1,9 @@
-import React, { useImperativeHandle, useMemo, useReducer } from "react";
+import React, {
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useReducer,
+} from "react";
 import {
   Input,
   type ColorInputProps,
@@ -190,6 +195,7 @@ const formReducer = (
   state: FormDataType,
   action: { type: string; payload: any },
 ) => {
+  if (action.type === "ALL") return action.payload;
   return { ...state, [action.type]: action.payload };
 };
 
@@ -208,6 +214,10 @@ function Form({
     }),
     [formState],
   );
+
+  useEffect(() => {
+    dispatch({ type: "ALL", payload: formData });
+  }, [formData]);
 
   const newFormFields = useMemo(
     () =>

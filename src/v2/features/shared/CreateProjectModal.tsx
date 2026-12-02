@@ -31,10 +31,20 @@ function CreateProjectModal({ onClose }: { onClose: () => void }) {
       saveStatus: "unsaved",
       name: projectName,
       canvas: {
-        width: canvasWidth,
-        height: canvasHeight,
         backgroundColor: canvasBgColor as CanvasColorType,
         borderColor: "#000000",
+        original: {
+          x: 0,
+          y: 0,
+          width: canvasWidth,
+          height: canvasWidth,
+        },
+        cropped: {
+          x: 0,
+          y: 0,
+          width: canvasWidth,
+          height: canvasHeight,
+        },
       },
       layers: [],
     };

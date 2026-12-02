@@ -69,10 +69,20 @@ export interface Project {
 }
 
 export interface Canvas {
-  width: number;
-  height: number;
   backgroundColor: CanvasColorType;
   borderColor: CanvasColorType;
+  original: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
+  cropped: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
 }
 
 export interface Layer {
@@ -168,6 +178,7 @@ export interface BoundingBox {
 }
 
 export interface Tool {
+  isPointerCaptured: boolean;
   readonly type: Tools;
   readonly canvas: HTMLCanvasElement | null;
   readonly setState: React.Dispatch<React.SetStateAction<Project | null>>;

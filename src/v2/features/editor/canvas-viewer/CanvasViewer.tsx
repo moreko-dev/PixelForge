@@ -35,6 +35,9 @@ function CanvasViewer() {
     <div
       id="canvas-container"
       className={`relative bg-workspace overflow-auto p-20! grid place-items-center col-start-2 ${isControlVisible(selectedTool) ? "row-start-3" : "row-start-2"} row-end-5`}
+      style={{
+        cursor: selectedTool === null ? "default" : getCursor(selectedTool),
+      }}
     >
       {workspaceConfig.textInputState.status === "active" && (
         <input
@@ -49,16 +52,46 @@ function CanvasViewer() {
           placeholder="Press here to type"
         />
       )}
+      {workspaceConfig.cropState.status === "active" && (
+        <div
+          className="absolute overflow-hidden pointer-events-none"
+          style={{
+            top: workspaceConfig.cropState.overlay.y + 1,
+            left: workspaceConfig.cropState.overlay.x + 1,
+            width: workspaceConfig.cropState.overlay.width,
+            height: workspaceConfig.cropState.overlay.height,
+          }}
+        >
+          <div
+            className="absolute border border-primary grid grid-cols-3 grid-rows-3"
+            style={{
+              boxShadow: "0 0 0 9999px rgba(0,0,0,0.75)",
+              top: workspaceConfig.cropState.selected.y + 1,
+              left: workspaceConfig.cropState.selected.x + 1,
+              width: workspaceConfig.cropState.selected.width,
+              height: workspaceConfig.cropState.selected.height,
+            }}
+          >
+            {Array.from({ length: 9 }, (_, i) => (
+              <div
+                key={i}
+                className={`${i % 3 !== 2 ? "border-r" : ""} ${i < 6 ? "border-b" : ""} border-primary`}
+              ></div>
+            ))}
+          </div>
+        </div>
+      )}
       <canvas
         ref={canvasRef}
-        width={projectState.canvas.width}
-        height={projectState.canvas.height}
+        width={projectState.canvas.cropped.width}
+        height={projectState.canvas.cropped.height}
         className="border"
         tabIndex={0}
         {...(activeTool.current !== null && {
           onClick: (event) => activeTool.current?.onClick?.(event),
           onPointerDown: (event) => {
-            canvasRef.current?.setPointerCapture(event.pointerId);
+            if (activeTool.current?.isPointerCaptured)
+              canvasRef.current?.setPointerCapture(event.pointerId);
             activeTool.current?.onPointerDown?.(event);
           },
           onPointerUp: (event) => activeTool.current?.onPointerUp?.(event),
@@ -69,7 +102,6 @@ function CanvasViewer() {
           onKeyUp: (event) => activeTool.current?.onKeyUp?.(event),
         })}
         style={{
-          cursor: selectedTool === null ? "default" : getCursor(selectedTool),
           backgroundColor: projectState.canvas.backgroundColor,
           borderColor: projectState.canvas.borderColor,
         }}

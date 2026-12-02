@@ -1,5 +1,4 @@
 import Form from "@src/components/Form.js";
-import type { Canvas } from "@src/core/CoreTypes.js";
 import useProject from "@src/hooks/useProject.js";
 
 function CanvasTabContent() {
@@ -8,11 +7,33 @@ function CanvasTabContent() {
   if (!projectState.canvas)
     throw new Error("Project canvas is null or undefined!");
 
-  const updateCanvasProperties = (key: keyof Canvas, value: any) => {
+  const updateCanvasProperties = (
+    key: "width" | "height" | "borderColor" | "backgroundColor",
+    value: any,
+  ) => {
     setProjectState((prev) => {
       if (!prev) throw new Error("Project state is null or undefined!");
       if (!prev.canvas) throw new Error("Project canvas is null or undefined!");
 
+      if (["width", "height"].includes(key)) {
+        return {
+          ...prev,
+          canvas: {
+            ...prev.canvas,
+            ...(prev.canvas.cropped.x === 0 &&
+              prev.canvas.cropped.y === 0 && {
+                original: {
+                  ...prev.canvas.original,
+                  [key]: value!,
+                },
+              }),
+            cropped: {
+              ...prev.canvas.cropped,
+              [key]: value!,
+            },
+          },
+        };
+      }
       return {
         ...prev,
         canvas: {
@@ -110,8 +131,8 @@ function CanvasTabContent() {
           },
         ]}
         formData={{
-          "canvas-width": projectState.canvas.width,
-          "canvas-height": projectState.canvas.height,
+          "canvas-width": projectState.canvas.cropped.width,
+          "canvas-height": projectState.canvas.cropped.height,
           "canvas-bgcolor": projectState.canvas.backgroundColor,
           "canvas-bordercolor": projectState.canvas.borderColor,
         }}

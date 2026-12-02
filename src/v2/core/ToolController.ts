@@ -1,4 +1,6 @@
+import type { CropState } from "@src/contexts/WorkspaceContext.js";
 import {
+  getChildCoordRelatedToParent,
   getPointerCoordinateRelatedTo,
   getPointerRelativeCoordinate,
 } from "@src/utils/Utils.js";
@@ -32,12 +34,14 @@ class ToolManager implements Tool {
   readonly type: Tools;
   readonly canvas: HTMLCanvasElement | null;
   readonly setState: Dispatch<SetStateAction<Project | null>>;
+  isPointerCaptured: boolean;
 
   constructor(
     type: Tools,
     canvas: HTMLCanvasElement | null,
     setState: Dispatch<SetStateAction<Project | null>>,
   ) {
+    this.isPointerCaptured = true;
     this.type = type;
     this.canvas = canvas;
     this.setState = setState;
@@ -822,11 +826,73 @@ export class TextTool extends ToolManager {
 }
 
 export class CropTool extends ToolManager {
+  private cropState: CropState;
+  private setCropState: React.Dispatch<React.SetStateAction<CropState>>;
+  private startPoint: CoordinateType = { x: 0, y: 0 };
+
   constructor(
     canvas: HTMLCanvasElement | null,
     setState: Dispatch<SetStateAction<Project | null>>,
+    cropState: CropState,
+    setCropState: React.Dispatch<React.SetStateAction<CropState>>,
   ) {
     super("crop", canvas, setState);
+    this.isPointerCaptured = false;
+    this.cropState = cropState;
+    this.setCropState = setCropState;
+  }
+
+  activate(): void {
+    this.resetContextState();
+    const overlayRect = getChildCoordRelatedToParent(
+      this.canvas!,
+      document.getElementById("canvas-container")!,
+    );
+    this.setCropState({
+      status: "active",
+      overlay: {
+        x: overlayRect.x,
+        y: overlayRect.y,
+        width: this.canvas!.width,
+        height: this.canvas!.height,
+      },
+      selected: { x: 0, y: 0, width: 0, height: 0 },
+    });
+  }
+
+  onPointerDown(event: React.PointerEvent<HTMLCanvasElement>): void {
+    this.isDragging = true;
+    this.isDrawing = true;
+    const pc = getPointerRelativeCoordinate(this.canvas!, event);
+    [this.startPoint.x, this.startPoint.y] = [pc.x, pc.y];
+  }
+
+  onPointerMove(event: React.PointerEvent<HTMLCanvasElement>): void {
+    if (!this.isDrawing) return;
+    const pc = getPointerRelativeCoordinate(this.canvas!, event);
+    const w = pc.x - this.startPoint.x;
+    const h = pc.y - this.startPoint.y;
+    this.setCropState((prev) => ({
+      ...prev,
+      selected: {
+        ...this.startPoint,
+        width: w,
+        height: h,
+      },
+    }));
+  }
+
+  onPointerUp(event: React.PointerEvent<HTMLCanvasElement>): void {
+    this.isDrawing = false;
+    this.isDragging = false;
+  }
+
+  deactivate(): void {
+    this.setCropState({
+      status: "deactive",
+      overlay: { x: 0, y: 0, width: 0, height: 0 },
+      selected: { x: 0, y: 0, width: 0, height: 0 },
+    });
   }
 }
 

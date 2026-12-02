@@ -6,6 +6,22 @@ type TextInputState = {
   y: number;
 };
 
+export type CropState = {
+  status: "active" | "deactive";
+  overlay: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
+  selected: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
+};
+
 export type WorkspaceContextType = {
   eraserWidth: number;
   setEraserWidth: React.Dispatch<React.SetStateAction<number>>;
@@ -14,6 +30,8 @@ export type WorkspaceContextType = {
   textToolInputRef: React.RefObject<HTMLInputElement | null>;
   textInputState: TextInputState;
   setTextInputState: React.Dispatch<React.SetStateAction<TextInputState>>;
+  cropState: CropState;
+  setCropState: React.Dispatch<React.SetStateAction<CropState>>;
 };
 
 const WorkspaceContext = createContext<WorkspaceContextType | null>(null);
@@ -27,6 +45,11 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     x: 0,
     y: 0,
   });
+  const [cropState, setCropState] = useState<CropState>({
+    status: "deactive",
+    overlay: { x: 0, y: 0, width: 0, height: 0 },
+    selected: { x: 0, y: 0, width: 0, height: 0 },
+  });
 
   return (
     <WorkspaceContext.Provider
@@ -38,6 +61,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         textToolInputRef,
         textInputState,
         setTextInputState,
+        cropState,
+        setCropState,
       }}
     >
       {children}

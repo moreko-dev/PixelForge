@@ -10,8 +10,8 @@ function CanvasStatus() {
   return (
     <div className="h-full flex items-center text-foreground-secondary">
       <div className="flex gap-0.5">
-        <span>{projectState.canvas.width}</span>×
-        <span>{projectState.canvas.height}</span>
+        <span>{projectState.canvas.cropped.width}</span>×
+        <span>{projectState.canvas.cropped.height}</span>
       </div>
       <VSeprator marginValue={3} />
       <span>{projectState.canvas.backgroundColor}</span>
