@@ -896,14 +896,14 @@ export class CropTool extends ToolManager {
   }
 }
 
-export class ResizeTool extends ToolManager {
-  constructor(
-    canvas: HTMLCanvasElement | null,
-    setState: Dispatch<SetStateAction<Project | null>>,
-  ) {
-    super("resize", canvas, setState);
-  }
-}
+// export class ResizeTool extends ToolManager {
+//   constructor(
+//     canvas: HTMLCanvasElement | null,
+//     setState: Dispatch<SetStateAction<Project | null>>,
+//   ) {
+//     super("resize", canvas, setState);
+//   }
+// }
 
 export class EyedropperTool extends ToolManager {
   constructor(

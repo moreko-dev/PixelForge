@@ -1,5 +1,6 @@
 import { LuX } from "react-icons/lu";
 import { IconButton, PrimaryButton, SecondaryButton } from "./buttons.js";
+import { createPortal } from "react-dom";
 
 type ModalPropsType = {
   title: string;
@@ -20,7 +21,7 @@ function Modal({
   onClose,
   onSubmit,
 }: ModalPropsType) {
-  return (
+  return createPortal(
     <div
       className="fixed z-999999 inset-0 backdrop-blur-[2px] bg-overlay"
       onClick={onClose}
@@ -54,7 +55,7 @@ function Modal({
           )}
         </div>
       </div>
-    </div>
+    </div>, document.getElementById("modal-root")!
   );
 }
 

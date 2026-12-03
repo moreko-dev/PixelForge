@@ -51,7 +51,7 @@ export type Tools =
   | "polygon"
   | "text"
   | "crop"
-  | "resize"
+  // | "resize"
   | "eyedropper"
   | "gradient"
   | "blur"

@@ -68,8 +68,10 @@ type CustomConfig = {
   Component: React.ComponentType<{
     value: any;
     onChange: (value: any) => void;
+    props?: Record<string, any>;
   }>;
   onChange: (value: any) => void;
+  props?: Record<string, any>;
 };
 
 type FormFieldType =
@@ -327,6 +329,7 @@ function FieldsRenderer({
                 <CustomComponent
                   value={formState[key]}
                   onChange={(config as CustomConfig).onChange}
+                  props={{ ...(config as CustomConfig).props }}
                 />
               ) : type === "select" ? (
                 <Input.Select

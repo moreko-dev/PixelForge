@@ -39,7 +39,7 @@ const tools: toolType[] = [
   { id: "polygon", text: "Polygon", Icon: LuHexagon },
   { id: "text", text: "Text", Icon: LuType },
   { id: "crop", text: "Crop", Icon: LuCrop },
-  { id: "resize", text: "Resize", Icon: LuScaling },
+  // { id: "resize", text: "Resize", Icon: LuScaling },
   { id: "eyedropper", text: "Eyedropper", Icon: LuPipette },
   { id: "gradient", text: "Gradient", Icon: LuBlend },
   { id: "blur", text: "Blur", Icon: LuDroplet },

@@ -1,5 +1,6 @@
 import Form from "@src/components/Form.js";
 import useProject from "@src/hooks/useProject.js";
+import ResizeButton from "./components/ResizeButton.js";
 
 function CanvasTabContent() {
   const { projectState, setProjectState } = useProject();
@@ -129,12 +130,33 @@ function CanvasTabContent() {
               },
             ],
           },
+          {
+            groupName: "Canvas resize",
+            groupFields: [
+              {
+                dir: "row",
+                fields: [
+                  {
+                    key: "canvas-resize",
+                    label: "Resize:",
+                    type: "custom",
+                    layout: "inline",
+                    config: {
+                      Component: ResizeButton,
+                      onChange: (value) => {},
+                    },
+                  },
+                ],
+              },
+            ],
+          },
         ]}
         formData={{
           "canvas-width": projectState.canvas.cropped.width,
           "canvas-height": projectState.canvas.cropped.height,
           "canvas-bgcolor": projectState.canvas.backgroundColor,
           "canvas-bordercolor": projectState.canvas.borderColor,
+          "canvas-resize": null,
         }}
       />
     </div>
