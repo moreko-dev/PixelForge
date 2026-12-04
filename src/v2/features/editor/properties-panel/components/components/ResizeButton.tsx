@@ -2,6 +2,7 @@ import { InfoButton, SecondaryButton } from "@src/components/buttons.js";
 import Form from "@src/components/Form.js";
 import Modal from "@src/components/Modal.js";
 import useProject from "@src/hooks/useProject.js";
+import { truncate } from "@src/utils/functions.js";
 import { useState } from "react";
 import { FiLock, FiUnlock } from "react-icons/fi";
 import { LuScaling } from "react-icons/lu";
@@ -17,7 +18,9 @@ export default function ResizeButton() {
   const [width, setWidth] = useState(projectState.canvas.cropped.width);
   const [height, setHeight] = useState(projectState.canvas.cropped.height);
 
-  const handleModalSubmit = () => {};
+  const handleModalSubmit = () => {
+    // Need Render Engine //
+  };
 
   return (
     <>
@@ -57,7 +60,7 @@ export default function ResizeButton() {
                         if (!value) throw new Error("Resize width is null.");
                         setWidth(value);
                         if (maintainRatio) {
-                          setHeight(Math.round(value / (width / height)));
+                          setHeight(truncate(value / (width / height)));
                         }
                       },
                     },
@@ -77,7 +80,7 @@ export default function ResizeButton() {
                         if (!value) throw new Error("Resize height is null.");
                         setHeight(value);
                         if (maintainRatio) {
-                          setWidth(Math.round(value * (width / height)));
+                          setWidth(truncate(value * (width / height)));
                         }
                       },
                     },

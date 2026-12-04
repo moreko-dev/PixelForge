@@ -3,6 +3,7 @@ import React, {
   useImperativeHandle,
   useMemo,
   useReducer,
+  useRef,
 } from "react";
 import {
   Input,
@@ -208,6 +209,7 @@ function Form({
   ref,
 }: FormPropsType) {
   const [formState, dispatch] = useReducer(formReducer, formData);
+  const isFirstRender = useRef(true);
 
   useImperativeHandle(
     ref,
@@ -221,29 +223,74 @@ function Form({
     dispatch({ type: "ALL", payload: formData });
   }, [formData]);
 
-  const newFormFields = useMemo(
-    () =>
-      formConfig.group === true
-        ? (formFields as FormFieldsGroupType).map((item) => ({
-            ...item,
-            groupFields: item.groupFields.map((iItem) => ({
-              ...iItem,
-              id: crypto.randomUUID(),
-              fields: iItem.fields.map((iiItem) => ({
-                ...iiItem,
-                id: crypto.randomUUID(),
-              })),
-            })),
-          }))
-        : (formFields as FormFieldsUngroupType).map((item) => ({
-            ...item,
+  useEffect(() => {
+    isFirstRender.current = false;
+  }, []);
+
+  const generateFormFieldsWithId = (
+    formGroup: boolean,
+    formFields: FormFieldsGroupType | FormFieldsUngroupType,
+  ) => {
+    return formGroup
+      ? (formFields as FormFieldsGroupType).map((item) => ({
+          ...item,
+          groupFields: item.groupFields.map((iItem) => ({
+            ...iItem,
             id: crypto.randomUUID(),
-            fields: item.fields.map((iItem) => ({
-              ...iItem,
+            fields: iItem.fields.map((iiItem) => ({
+              ...iiItem,
               id: crypto.randomUUID(),
             })),
           })),
+        }))
+      : (formFields as FormFieldsUngroupType).map((item) => ({
+          ...item,
+          id: crypto.randomUUID(),
+          fields: item.fields.map((iItem) => ({
+            ...iItem,
+            id: crypto.randomUUID(),
+          })),
+        }));
+  };
+
+  const updateFormFields = (
+    formGroup: boolean,
+    formFields: FormFieldsGroupType | FormFieldsUngroupType,
+    formFieldsWithId: FormFieldsGroupType | FormFieldsUngroupType,
+  ) => {
+    return formGroup
+      ? (formFieldsWithId as FormFieldsGroupType).map((item, index) => ({
+          ...item,
+          ...formFields[index],
+          groupFields: item.groupFields.map((iItem, iIndex) => ({
+            ...iItem,
+            ...(formFields as FormFieldsGroupType)[index]!.groupFields[iIndex],
+            fields: iItem.fields.map((iiItem, iiIndex) => ({
+              ...iiItem,
+              ...(formFields as FormFieldsGroupType)[index]!.groupFields[
+                iIndex
+              ]!.fields[iiIndex],
+            })),
+          })),
+        }))
+      : (formFieldsWithId as FormFieldsUngroupType).map((item, index) => ({
+          ...item,
+          ...formFields[index],
+          fields: item.fields.map((iItem, iIndex) => ({
+            ...iItem,
+            ...(formFields as FormFieldsUngroupType)[index]!.fields[iIndex],
+          })),
+        }));
+  };
+
+  const formFieldsWithId = useMemo(
+    () => generateFormFieldsWithId(formConfig.group, formFields),
     [],
+  );
+
+  const newFormFields = useMemo(
+    () => updateFormFields(formConfig.group, formFields, formFieldsWithId),
+    [formData, formFields, formConfig.group],
   );
 
   return (
