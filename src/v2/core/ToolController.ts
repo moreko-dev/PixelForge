@@ -446,7 +446,7 @@ export class LineTool extends ToolManager {
     const {
       start: { x: sx, y: sy },
       end: { x: ex, y: ey },
-    } = (this.lineBounds = { start: { x: 0, y: 0 }, end: { x: 0, y: 0 } });
+    } = this.lineBounds;
     const lineLayer = createLineLayer(sx, sy, ex, ey);
     this.setState((prev) => {
       if (!prev) throw new Error("No project found");

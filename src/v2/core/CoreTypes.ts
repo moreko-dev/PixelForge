@@ -156,6 +156,7 @@ export interface TextLayer extends Layer {
   fontSize: number;
   fontFamily: FontFamilyType;
   strokeColor: CanvasColorType;
+  strokeWidth: number;
   fillColor: CanvasColorType;
 }
 

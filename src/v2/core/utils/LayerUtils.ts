@@ -236,6 +236,7 @@ export function createTextLayer(
     fontSize: 12,
     fillColor: "#000000",
     strokeColor: "rgba(0,0,0,0)",
+    strokeWidth: 1,
   };
 }
 

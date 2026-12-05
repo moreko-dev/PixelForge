@@ -124,6 +124,28 @@ function TextProperties({
               dir: "col",
               fields: [
                 {
+                  key: "text-stroke-width",
+                  label: "Stroke width:",
+                  type: "number",
+                  layout: "inline",
+                  config: {
+                    max: 999999,
+                    unit: "px",
+                    size: "sm",
+                    hideStepper: true,
+                    className: "rounded! max-w-20!",
+                    placeholder: "Width...",
+                    onChange: (value) => {
+                      updateLayerPropertiesOnState<TextLayer>(
+                        setState,
+                        layer.id,
+                        "strokeWidth",
+                        value,
+                      );
+                    },
+                  },
+                },
+                {
                   key: "text-stroke-color",
                   label: "Stroke color:",
                   type: "color",
@@ -226,6 +248,7 @@ function TextProperties({
         "text-width": (layer as TextLayer).width,
         "text-height": (layer as TextLayer).height,
         "text-stroke-color": (layer as TextLayer).strokeColor,
+        "text-stroke-width": (layer as TextLayer).strokeWidth,
         "text-fill-color": (layer as TextLayer).fillColor,
         "text-font-family": (layer as TextLayer).fontFamily,
         "text-font-size": (layer as TextLayer).fontSize,

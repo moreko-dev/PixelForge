@@ -1,4 +1,5 @@
 import type { Tool } from "@src/core/CoreTypes.js";
+import RenderEngine from "@src/core/RenderEngine.js";
 import useProject from "@src/hooks/useProject.js";
 import useTool from "@src/hooks/useTool.js";
 import useWorkspace from "@src/hooks/useWorkspace.js";
@@ -30,6 +31,10 @@ function CanvasViewer() {
       );
     activeTool.current?.activate?.();
   }, [selectedTool]);
+
+  useEffect(() => {
+    RenderEngine.render(canvasRef.current, projectState.layers);
+  }, [projectState]);
 
   return (
     <div
